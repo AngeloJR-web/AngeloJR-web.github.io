@@ -75,8 +75,8 @@
 
     <section class="materia__secao" aria-labelledby="titulo-resolve">
       <h2 id="titulo-resolve">O que ele resolve</h2>
-      <p>Muitos gerenciadores de senhas pedem uma conta e guardam o cofre em um servidor. O VaultCore faz o contrário: o cofre é um arquivo cifrado no seu computador, aberto por uma senha mestra.</p>
-      <p>Não existe recuperação da senha mestra, e isso é proposital: o app não guarda nenhuma cópia nem hash dela.</p>
+      <p>Muitos gerenciadores de senhas pedem uma conta e guardam o cofre num servidor. No VaultCore, o cofre é um arquivo cifrado no seu computador, e só a sua senha mestra abre.</p>
+      <p>Se você esquecer a senha mestra, não tem como recuperar. Fiz assim de propósito, porque o app não guarda nenhuma cópia nem hash dela.</p>
     </section>
 
     <section class="materia__secao" aria-labelledby="titulo-funciona">
@@ -84,15 +84,15 @@
       <ul class="materia__blocos">
         <li>
           <h3>Cofre em três colunas</h3>
-          <p>Pastas e alertas de segurança à esquerda, lista no centro e detalhes do item à direita, com um indicador da saúde do cofre.</p>
+          <p>À esquerda ficam as pastas e os alertas de segurança, no meio a lista, e à direita os detalhes do item. Um indicador mostra a saúde do cofre.</p>
         </li>
         <li>
           <h3>Feito para o teclado</h3>
-          <p>Buscar, criar, gerar senha e bloquear têm atalhos. A lista anda pelas setas enquanto você digita, e Enter copia a senha.</p>
+          <p>Buscar, criar, gerar senha e bloquear têm atalho no teclado. Enquanto você digita, as setas andam pela lista, e o Enter copia a senha.</p>
         </li>
         <li>
           <h3>Importação e backup</h3>
-          <p>Importa senhas exportadas do navegador em CSV e gera backups cifrados com a senha mestra.</p>
+          <p>Ele importa as senhas que você exporta do navegador em CSV e faz backups cifrados com a senha mestra.</p>
         </li>
       </ul>
     </section>
@@ -102,27 +102,27 @@
       <ul class="materia__blocos">
         <li>
           <h3>Chave derivada com Argon2id</h3>
-          <p>A senha mestra passa pelo Argon2id com 64 MiB de memória, o que encarece ataques de força bruta. O salt é aleatório, com 16 bytes.</p>
+          <p>A senha mestra passa pelo Argon2id com 64 MiB de memória, o que deixa um ataque de força bruta bem mais caro. O salt é aleatório, de 16 bytes.</p>
         </li>
         <li>
           <h3>Cifragem com AES-256-GCM</h3>
-          <p>Cada gravação usa um nonce novo de 96 bits. O cabeçalho do arquivo entra como dado autenticado, então uma alteração nele é detectada.</p>
+          <p>Cada gravação usa um nonce novo de 96 bits. O cabeçalho do arquivo entra como dado autenticado, então qualquer mudança nele é percebida.</p>
         </li>
         <li>
           <h3>Nenhum hash da senha</h3>
-          <p>O app sabe que a senha está certa porque a autenticação do GCM passa ao abrir o cofre. Não há hash guardado para atacar.</p>
+          <p>O app sabe que a senha está certa quando a autenticação do GCM passa ao abrir o cofre. Por isso não existe hash guardado para alguém atacar.</p>
         </li>
         <li>
           <h3>Interface sem senhas</h3>
-          <p>A lista e os detalhes não recebem as senhas. A interface só busca uma senha quando a pessoa pede para revelar ou editar.</p>
+          <p>A lista e os detalhes nunca recebem as senhas. A interface só pede uma senha quando você manda revelar ou editar.</p>
         </li>
         <li>
           <h3>Memória e área de transferência</h3>
-          <p>A chave e as senhas ficam em tipos que zeram a memória ao serem descartados. A cópia é feita pelo Rust e fica fora do histórico e da nuvem do Windows.</p>
+          <p>A chave e as senhas ficam em tipos que apagam a memória quando são descartados. Quem copia a senha é o Rust, e ela não vai para o histórico nem para a nuvem do Windows.</p>
         </li>
         <li>
           <h3>Gravação segura e testes</h3>
-          <p>O arquivo é gravado de forma atômica, com uma cópia de segurança. A cada envio, o GitHub Actions compila o frontend e roda os testes em Rust.</p>
+          <p>O arquivo é gravado de forma atômica e com uma cópia de segurança. A cada envio, o GitHub Actions compila o frontend e roda os testes em Rust.</p>
         </li>
       </ul>
     </section>
