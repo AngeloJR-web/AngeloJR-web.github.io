@@ -21,6 +21,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
+[hidden] { display: none !important; }
 
 html {
   color-scheme: dark;
@@ -31,7 +32,6 @@ html {
 
 body {
   min-height: 100vh;
-  background: var(--fundo);
   color: var(--texto);
   font-family: var(--fonte-titulo);
   font-size: 1.0625rem;
@@ -87,7 +87,7 @@ p { text-wrap: pretty; }
   gap: 1rem;
   height: var(--topo);
   padding: 0 var(--margem);
-  background: linear-gradient(to bottom, rgba(5, 6, 7, .94), rgba(5, 6, 7, .7) 55%, rgba(5, 6, 7, 0));
+  background: linear-gradient(to bottom, rgba(5, 6, 7, .96), rgba(5, 6, 7, .9) 70%, rgba(5, 6, 7, 0));
 }
 .topo__marca { font-size: 1.0625rem; font-weight: 500; letter-spacing: -.01em; text-decoration: none; }
 .topo__nav { display: flex; align-items: center; gap: clamp(.8rem, 2.6vw, 2.25rem); }

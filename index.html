@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="pt-BR" class="tema-foto" data-tema="foto">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Angelo | Desenvolvedor de apps desktop</title>
   <meta name="description" content="Portfólio do Angelo, estudante de Ciência da Computação que cria apps desktop nativos, ferramentas de automação e software com foco em segurança.">
   <meta name="author" content="Angelo">
-  <meta name="theme-color" content="#0D0D0D">
+  <meta name="theme-color" content="#050607">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Angelo | Desenvolvedor de apps desktop">
   <meta property="og:description" content="Apps desktop nativos, automação e arquiteturas seguras.">
@@ -18,143 +18,349 @@
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/bellefair-400.woff2" as="font" type="font/woff2" crossorigin>
-  <script>try{var t=localStorage.getItem('tema')}catch(e){}try{if(t==='escuro'||t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('modo-escuro')}catch(e){}document.documentElement.classList.add('js','abrindo');setTimeout(function(){document.documentElement.classList.remove('abrindo')},4000);try{if(sessionStorage.getItem('chegada')==='preta')document.documentElement.classList.add('chegou-preta')}catch(e){}</script>
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/comum.css">
+  <link rel="preload" href="assets/fonts/space-grotesk-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+  <script>(function(r){r.classList.add('js');try{if(!/[?&]sem-webgl\b/.test(location.search))r.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches?'rosto-parado':'com-pontos')}catch(e){}})(document.documentElement)</script>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/conteudo.css">
   <link rel="stylesheet" href="assets/css/inicio.css">
-  <link rel="preload" as="image" imagesrcset="assets/img/slides/angelo-960.webp 960w, assets/img/slides/angelo-1600.webp 1600w, assets/img/slides/angelo-2400.webp 2400w" imagesizes="(orientation: portrait) 178vh, (min-width: 1600px) 117vw, min(117vw, 1600px)" fetchpriority="high">
 </head>
-<body data-pagina="inicio">
+<body>
   <svg class="so-leitor" aria-hidden="true" focusable="false">
     <symbol id="i-github" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></g></symbol>
-    <symbol id="i-linkedin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></g></symbol>
-    <symbol id="i-email" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></g></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="i-fechar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
-    <symbol id="i-ampliar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
   </svg>
 
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="topo">
-    <a class="topo__marca" href="index.html#angelo">Angelo Jr</a>
+    <a class="topo__marca" href="#angelo">Angelo Jr</a>
     <nav class="topo__nav" aria-label="Principal">
-      <a class="topo__link" href="index.html" aria-current="page">Projetos</a><span class="topo__barra"></span>
-      <a class="topo__link" href="sobre.html">Sobre</a><span class="topo__barra"></span>
-      <a class="topo__link" href="sobre.html#contato">Contato</a>
-    </nav>
-    <div class="topo__fim">
-      <a class="topo__fale" href="sobre.html#contato">Fale comigo</a>
+      <a class="topo__link" href="#projetos">Projetos</a>
+      <a class="topo__link" href="#sobre">Sobre</a>
+      <a class="topo__link" href="#contato">Contato</a>
       <a class="topo__icone" href="https://github.com/AngeloJR-web" target="_blank" rel="noopener" aria-label="GitHub do Angelo"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
-      <span class="topo__barra"></span>
-      <button class="topo__menu" type="button" aria-label="Abrir menu" aria-haspopup="dialog" aria-controls="menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
-    </div>
+    </nav>
   </header>
 
-  <dialog class="menu" id="menu" aria-label="Menu">
-    <button class="menu__fechar" type="button" aria-label="Fechar menu"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
-    <ol class="menu__slides">
-      <li><a href="index.html#angelo" data-slide="angelo"><span class="menu__numero">I</span> Apresentação</a></li>
-      <li><a href="index.html#vaultcore" data-slide="vaultcore"><span class="menu__numero">II</span> VaultCore</a></li>
-      <li><a href="index.html#master-dashboard" data-slide="master-dashboard"><span class="menu__numero">III</span> Master Dashboard</a></li>
-      <li><a href="index.html#doramarank" data-slide="doramarank"><span class="menu__numero">IV</span> DoramaRank</a></li>
-      <li><a href="index.html#fii-tracker" data-slide="fii-tracker"><span class="menu__numero">V</span> FII Tracker</a></li>
-      <li><a href="index.html#parcelas" data-slide="parcelas"><span class="menu__numero">VI</span> Parcelas</a></li>
-    </ol>
-    <ul class="menu__paginas">
-      <li><a href="sobre.html">Sobre</a></li>
-      <li><a href="sobre.html#contato">Contato</a></li>
-    </ul>
-    <div class="menu__redes">
+  <canvas class="pontos" aria-hidden="true"></canvas>
+
+  <main id="conteudo">
+    <section class="abertura" id="angelo" aria-labelledby="titulo-angelo">
+      <div class="abertura__texto">
+        <p class="etiqueta">Olá, eu sou o</p>
+        <h1 class="abertura__titulo" id="titulo-angelo">Angelo</h1>
+        <p class="abertura__cargo">Desenvolvedor de apps desktop</p>
+        <p class="abertura__resumo">Apps desktop nativos, automação e arquiteturas seguras. Cinco apps para Windows. Todos guardam os dados no computador de quem usa.</p>
+        <div class="abertura__acoes">
+          <a class="botao" href="#projetos">Ver projetos</a>
+          <a class="botao botao--contorno" href="#contato">Fale comigo</a>
+        </div>
+      </div>
+      <img class="abertura__foto" src="assets/img/angelo.webp" width="480" height="600" alt="Foto do Angelo">
+    </section>
+
+    <section class="projetos" id="projetos" aria-label="Projetos">
+      <p class="projetos__contador" aria-hidden="true"><span class="projetos__atual">01</span> / 05</p>
+
+      <article class="etapa" id="vaultcore" data-tela="assets/img/telas/vaultcore.webp" aria-labelledby="titulo-vaultcore">
+        <div class="etapa__texto">
+          <p class="etiqueta">Cofre de senhas</p>
+          <h2 class="etapa__titulo" id="titulo-vaultcore">VaultCore</h2>
+          <p class="pilha">Rust · Tauri · React · TypeScript</p>
+          <p class="etapa__resumo">Gerenciador de senhas para Windows, sem conta e sem nuvem. O cofre fica cifrado no seu disco e o app se atualiza sozinho com pacotes assinados.</p>
+          <a class="etapa__link" href="projetos/vaultcore.html">Ver projeto<span class="so-leitor">: VaultCore</span></a>
+        </div>
+        <img class="etapa__tela" src="assets/img/telas/vaultcore.webp" width="1600" height="1000" alt="Cofre com busca, filtros e detalhes do item selecionado" loading="lazy" decoding="async" fetchpriority="low">
+      </article>
+
+      <article class="etapa" id="master-dashboard" data-tela="assets/img/telas/master.webp" aria-labelledby="titulo-master-dashboard">
+        <div class="etapa__texto">
+          <p class="etiqueta">Mesa virtual</p>
+          <h2 class="etapa__titulo" id="titulo-master-dashboard">Master Dashboard</h2>
+          <p class="pilha">Tauri · Rust · React · Three.js</p>
+          <p class="etapa__resumo">App desktop para mestres de RPG conduzirem campanhas do sistema Ordem Paranormal, com tudo que a sessão precisa em uma tela só.</p>
+          <a class="etapa__link" href="projetos/master-dashboard.html">Ver projeto<span class="so-leitor">: Master Dashboard</span></a>
+        </div>
+        <img class="etapa__tela" src="assets/img/telas/master.webp" width="1600" height="1000" alt="Agentes com vida, sanidade e esforço sempre à vista" loading="lazy" decoding="async" fetchpriority="low">
+      </article>
+
+      <article class="etapa" id="doramarank" data-tela="assets/img/telas/dorama.webp" aria-labelledby="titulo-doramarank">
+        <div class="etapa__texto">
+          <p class="etiqueta">Catálogo de doramas</p>
+          <h2 class="etapa__titulo" id="titulo-doramarank">DoramaRank</h2>
+          <p class="pilha">Electron · JavaScript · SQLite · Chart.js</p>
+          <p class="etapa__resumo">App desktop para acompanhar séries asiáticas. Ele busca pôster, sinopse e elenco no TMDB e guarda tudo em um banco local.</p>
+          <a class="etapa__link" href="projetos/doramarank.html">Ver projeto<span class="so-leitor">: DoramaRank</span></a>
+        </div>
+        <img class="etapa__tela" src="assets/img/telas/dorama.webp" width="1600" height="1000" alt="Coleção com pôsteres e notas" loading="lazy" decoding="async" fetchpriority="low">
+      </article>
+
+      <article class="etapa" id="fii-tracker" data-tela="assets/img/telas/fii.webp" aria-labelledby="titulo-fii-tracker">
+        <div class="etapa__texto">
+          <p class="etiqueta">Carteira de fundos</p>
+          <h2 class="etapa__titulo" id="titulo-fii-tracker">FII Tracker</h2>
+          <p class="pilha">Tauri · Rust · JavaScript · Chart.js</p>
+          <p class="etapa__resumo">App desktop para acompanhar fundos imobiliários, com cotações da B3 atualizadas em segundo plano e dados cifrados no seu computador.</p>
+          <a class="etapa__link" href="projetos/fii-tracker.html">Ver projeto<span class="so-leitor">: FII Tracker</span></a>
+        </div>
+        <img class="etapa__tela" src="assets/img/telas/fii.webp" width="1600" height="1000" alt="Painel com patrimônio, dividendos e composição da carteira" loading="lazy" decoding="async" fetchpriority="low">
+      </article>
+
+      <article class="etapa" id="parcelas" data-tela="assets/img/telas/parcelas.webp" aria-labelledby="titulo-parcelas">
+        <div class="etapa__texto">
+          <p class="etiqueta">Controle do cartão</p>
+          <h2 class="etapa__titulo" id="titulo-parcelas">Parcelas</h2>
+          <p class="pilha">Electron · React · TypeScript · SQLite</p>
+          <p class="etapa__resumo">App desktop para controlar gastos no cartão de crédito: registra compras, divide as parcelas e mostra o que vem em cada fatura.</p>
+          <a class="etapa__link" href="projetos/parcelas.html">Ver projeto<span class="so-leitor">: Parcelas</span></a>
+        </div>
+        <img class="etapa__tela" src="assets/img/telas/parcelas.webp" width="1600" height="1000" alt="Painel com cartões e gastos do ano" loading="lazy" decoding="async" fetchpriority="low">
+      </article>
+
+      <div class="projetos__saida" aria-hidden="true"></div>
+    </section>
+
+    <div class="conteudo">
+      <section class="materia__secao" aria-labelledby="titulo-outros">
+        <h2 id="titulo-outros">Outros projetos</h2>
+        <ul class="materia__blocos">
+          <li>
+            <h3><a href="https://github.com/AngeloJR-web/anime-tracker" target="_blank" rel="noopener">Anime Tracker</a></h3>
+            <p>Aplicação web para organizar animes, com busca no MyAnimeList e regras de negócio testadas.</p>
+            <p class="materia__pilha">FastAPI, SQLAlchemy, Pytest</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/AngeloJR-web/ficha-ordem" target="_blank" rel="noopener">Painel Tático</a></h3>
+            <p>Ficha automática de Ordem Paranormal que roda no navegador, sem instalar nada.</p>
+            <p class="materia__pilha">HTML, CSS, JavaScript</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/AngeloJR-web/gerenciador-de-senhas" target="_blank" rel="noopener">Meu Cofre</a></h3>
+            <p>Gerenciador de senhas local, com gerador de senhas e medidor de força.</p>
+            <p class="materia__pilha">Tauri, Rust, JavaScript</p>
+          </li>
+          <li>
+            <h3><a href="https://github.com/AngeloJR-web/bot-monkeytype-python" target="_blank" rel="noopener">Monkeytype Auto-Typer</a></h3>
+            <p>Bot que lê as palavras na tela e digita com intervalos aleatórios, como uma pessoa.</p>
+            <p class="materia__pilha">Python, Selenium</p>
+          </li>
+        </ul>
+      </section>
+
+      <div class="sobre" id="sobre">
+        <section class="materia__secao" aria-labelledby="titulo-quem">
+          <h2 id="titulo-quem">Quem sou</h2>
+          <div class="materia__quem">
+            <img src="assets/img/angelo.webp" width="480" height="600" alt="Foto do Angelo" loading="lazy">
+            <div>
+              <p>Sou estudante do 4º ano de Ciência da Computação e construo apps desktop que rodam direto na máquina da pessoa, com os dados sob o controle de quem usa.</p>
+              <p>Desde fevereiro de 2026 publiquei sete apps com instalador para Windows, cinco deles com Rust e Tauri. Transito entre o baixo nível, com C++ e Rust, e o alto nível, com JavaScript e Python.</p>
+              <p>Estou aberto a novas oportunidades e desafios, no Brasil ou fora dele.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="materia__secao" aria-labelledby="titulo-resumo">
+          <h2 id="titulo-resumo">Em resumo</h2>
+          <ul class="numeros">
+            <li><span class="numeros__valor">7</span>apps com instalador para Windows</li>
+            <li><span class="numeros__valor">5</span>apps escritos com Rust e Tauri</li>
+            <li><span class="numeros__valor">21</span>testes automatizados em Rust</li>
+            <li><span class="numeros__valor">14</span>repositórios públicos no GitHub</li>
+          </ul>
+          <ul class="materia__blocos">
+            <li>
+              <h3>Projeto mais recente</h3>
+              <p><a class="grade__link" href="projetos/vaultcore.html">VaultCore</a></p>
+            </li>
+            <li>
+              <h3>Dados no computador de quem usa</h3>
+              <p>Os cinco apps principais funcionam sem conta e guardam tudo localmente.</p>
+            </li>
+            <li>
+              <h3>O que aparece nos meus projetos</h3>
+              <ul class="temas" aria-label="Temas dos projetos">
+                <li><a href="projetos/master-dashboard.html">#RPG de mesa</a></li>
+                <li><a href="projetos/doramarank.html">#Doramas</a></li>
+                <li><a href="https://github.com/AngeloJR-web/anime-tracker" target="_blank" rel="noopener">#Animes</a></li>
+                <li><a href="projetos/fii-tracker.html">#Investimentos</a></li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+
+        <section class="materia__secao" aria-labelledby="titulo-trabalho">
+          <h2 id="titulo-trabalho">Como eu trabalho</h2>
+          <ul class="materia__blocos">
+            <li>
+              <h3>Os dados ficam com quem usa</h3>
+              <p>Meus apps principais funcionam sem conta e sem servidor próprio. Do cofre de senhas à carteira de investimentos, tudo fica no computador da pessoa.</p>
+            </li>
+            <li>
+              <h3>Refaço quando aprendo</h3>
+              <p>O Meu Cofre abriu caminho para o VaultCore, e a ficha de RPG virou uma mesa virtual. Cada versão resolve o que a anterior deixava de fora.</p>
+            </li>
+            <li>
+              <h3>Publico para outras pessoas usarem</h3>
+              <p>Os cinco apps principais têm instalador público, e quatro deles têm o código aberto no GitHub.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="materia__secao" aria-labelledby="titulo-contextos">
+          <h2 id="titulo-contextos">Onde usei cada ferramenta</h2>
+          <ul class="materia__blocos">
+            <li>
+              <h3>Apps desktop</h3>
+              <p class="materia__pilha">Rust, Tauri, Electron</p>
+              <p class="materia__provas"><a href="projetos/vaultcore.html">VaultCore</a> <a href="projetos/doramarank.html">DoramaRank</a></p>
+            </li>
+            <li>
+              <h3>Interfaces</h3>
+              <p class="materia__pilha">React, TypeScript, Tailwind CSS, Three.js</p>
+              <p class="materia__provas"><a href="projetos/master-dashboard.html">Master Dashboard</a> <a href="projetos/parcelas.html">Parcelas</a></p>
+            </li>
+            <li>
+              <h3>Dados e APIs</h3>
+              <p class="materia__pilha">SQLite, LocalStorage, TMDB, Brapi, Jikan</p>
+              <p class="materia__provas"><a href="projetos/fii-tracker.html">FII Tracker</a> <a href="https://github.com/AngeloJR-web/anime-tracker" target="_blank" rel="noopener">Anime Tracker</a></p>
+            </li>
+            <li>
+              <h3>Segurança</h3>
+              <p class="materia__pilha">Argon2id, AES-256-GCM, atualização assinada</p>
+              <p class="materia__provas"><a href="projetos/vaultcore.html">VaultCore</a></p>
+            </li>
+            <li>
+              <h3>Back-end e automação</h3>
+              <p class="materia__pilha">Python, FastAPI, SQLAlchemy, Selenium</p>
+              <p class="materia__provas"><a href="https://github.com/AngeloJR-web/anime-tracker" target="_blank" rel="noopener">Anime Tracker</a> <a href="https://github.com/AngeloJR-web/bot-monkeytype-python" target="_blank" rel="noopener">Monkeytype Auto-Typer</a></p>
+            </li>
+            <li>
+              <h3>Qualidade</h3>
+              <p class="materia__pilha">Testes em Rust, Pytest, GitHub Actions</p>
+              <p class="materia__provas"><a href="projetos/vaultcore.html">VaultCore</a> <a href="https://github.com/AngeloJR-web/anime-tracker" target="_blank" rel="noopener">Anime Tracker</a></p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="materia__secao trajetoria" aria-labelledby="titulo-trajetoria">
+          <h2 id="titulo-trajetoria">Trajetória</h2>
+          <ol class="grade" aria-label="Trajetória em 2026">
+            <li class="grade__item">
+              <figure class="grade__capitulo">
+                <div class="grade__cartao"><img src="assets/img/trajetoria/primeiros-passos.webp" width="640" height="1104" alt="" style="object-position: 50% 46%" loading="lazy" decoding="async"><span class="grade__rotulo"><time datetime="2026-02">Fevereiro</time> · Primeiros passos</span></div>
+                <figcaption class="grade__legenda"><p>Comecei a publicar: um bot em Python, uma ficha de RPG e um rastreador de animes.</p><a class="grade__link" href="https://github.com/AngeloJR-web/ficha-ordem" target="_blank" rel="noopener">Ver a ficha</a></figcaption>
+              </figure>
+            </li>
+            <li class="grade__item">
+              <figure class="grade__capitulo">
+                <div class="grade__cartao"><img src="assets/img/trajetoria/meu-cofre.webp" width="640" height="1104" alt="" style="object-position: 50% 47%" loading="lazy" decoding="async"><span class="grade__rotulo"><time datetime="2026-03">Março</time> · Meu Cofre</span></div>
+                <figcaption class="grade__legenda"><p>Meu primeiro app em Rust: um gerenciador de senhas local, feito com Tauri.</p><a class="grade__link" href="https://github.com/AngeloJR-web/gerenciador-de-senhas" target="_blank" rel="noopener">Ver o código</a></figcaption>
+              </figure>
+            </li>
+            <li class="grade__item">
+              <figure class="grade__capitulo">
+                <div class="grade__cartao"><img src="assets/img/telas/dorama.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async"><span class="grade__rotulo"><time datetime="2026-03">Março</time> · DoramaRank</span></div>
+                <figcaption class="grade__legenda"><p>Electron, SQLite e a API do TMDB em um catálogo com estatísticas.</p><a class="grade__link" href="projetos/doramarank.html">Ver projeto</a></figcaption>
+              </figure>
+            </li>
+            <li class="grade__item">
+              <figure class="grade__capitulo">
+                <div class="grade__cartao"><img src="assets/img/telas/master.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async"><span class="grade__rotulo"><time datetime="2026-05">Maio</time> · Master Dashboard</span></div>
+                <figcaption class="grade__legenda"><p>A ficha de RPG cresceu e virou uma mesa virtual, com React e palco 3D.</p><a class="grade__link" href="projetos/master-dashboard.html">Ver projeto</a></figcaption>
+              </figure>
+            </li>
+            <li class="grade__item">
+              <figure class="grade__capitulo">
+                <div class="grade__cartao"><img src="assets/img/telas/fii.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async"><span class="grade__rotulo"><time datetime="2026-05">Maio</time> · FII Tracker</span></div>
+                <figcaption class="grade__legenda"><p>Cotações da B3 e um livro-caixa que recalcula a carteira inteira.</p><a class="grade__link" href="projetos/fii-tracker.html">Ver projeto</a></figcaption>
+              </figure>
+            </li>
+            <li class="grade__item">
+              <figure class="grade__capitulo">
+                <div class="grade__cartao"><img src="assets/img/telas/parcelas.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async"><span class="grade__rotulo"><time datetime="2026-06">Junho</time> · Parcelas</span></div>
+                <figcaption class="grade__legenda"><p>React, TypeScript e SQLite para controlar cada parcela do cartão.</p><a class="grade__link" href="projetos/parcelas.html">Ver projeto</a></figcaption>
+              </figure>
+            </li>
+            <li class="grade__item">
+              <figure class="grade__capitulo">
+                <div class="grade__cartao"><img src="assets/img/telas/vaultcore.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async"><span class="grade__rotulo"><time datetime="2026-09">Setembro</time> · VaultCore</span></div>
+                <figcaption class="grade__legenda"><p>Voltei às senhas com Argon2id, testes, integração contínua e atualização assinada.</p><a class="grade__link" href="projetos/vaultcore.html">Ver projeto</a></figcaption>
+              </figure>
+            </li>
+            <li class="grade__item">
+              <figure class="grade__capitulo">
+                <div class="grade__cartao"><img src="assets/img/trajetoria/este-site.jpg" width="800" height="784" alt="" loading="lazy" decoding="async"><span class="grade__rotulo"><time datetime="2026-10">Outubro</time> · Este site</span></div>
+                <figcaption class="grade__legenda"><p>Reuni tudo aqui e revisei meus repositórios.</p><a class="grade__link" href="#angelo">Ir para o início</a></figcaption>
+              </figure>
+            </li>
+          </ol>
+        </section>
+
+        <section class="materia__secao" aria-labelledby="titulo-agora">
+          <h2 id="titulo-agora">Agora</h2>
+          <p class="materia__atualizado">Atualizado em outubro de 2026</p>
+          <ul class="materia__lista">
+            <li>Cursando o 4º ano de Ciência da Computação</li>
+            <li>Preparando a nova versão do FII Tracker, com a carteira protegida por senha</li>
+            <li>Planejando Windows Hello e códigos 2FA para o VaultCore</li>
+            <li>Aberto a novas oportunidades</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="materia__secao contato" id="contato" aria-labelledby="titulo-contato">
+        <h2 id="titulo-contato">Vamos conversar?</h2>
+        <div class="contato__grade">
+          <div>
+            <p>Tem uma vaga, uma ideia ou uma dúvida sobre algum projeto? Escreva pelo formulário ou por um destes canais.</p>
+            <dl class="contato__canais">
+              <div><dt>E-mail</dt><dd><a href="mailto:angeloDev1@outlook.com">angeloDev1@outlook.com</a><button class="botao contato__copiar" type="button" data-copiar="angeloDev1@outlook.com">Copiar</button></dd></div>
+              <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/angelo-junior-9b7a9237a/" target="_blank" rel="noopener">angelo-junior</a></dd></div>
+              <div><dt>GitHub</dt><dd><a href="https://github.com/AngeloJR-web" target="_blank" rel="noopener">AngeloJR-web</a></dd></div>
+            </dl>
+          </div>
+          <form class="formulario" data-form data-email="angeloDev1@outlook.com" novalidate>
+            <div class="formulario__campo">
+              <label for="nome">Seu nome</label>
+              <input id="nome" name="nome" autocomplete="name" placeholder="Como posso te chamar?" required aria-describedby="nome-erro">
+              <span class="formulario__erro" id="nome-erro" hidden>Escreva seu nome.</span>
+            </div>
+            <div class="formulario__campo">
+              <label for="assunto">Assunto</label>
+              <select id="assunto" name="assunto">
+                <option>Oportunidade de trabalho</option>
+                <option>Ideia de projeto</option>
+                <option>Dúvida sobre um app</option>
+                <option>Outro assunto</option>
+              </select>
+            </div>
+            <div class="formulario__campo">
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" name="mensagem" placeholder="Conte o que você tem em mente" required aria-describedby="mensagem-erro"></textarea>
+              <span class="formulario__erro" id="mensagem-erro" hidden>Escreva sua mensagem.</span>
+            </div>
+            <div class="formulario__fim">
+              <button class="botao" type="submit">Abrir no e-mail</button>
+              <span class="formulario__sucesso" data-sucesso role="status" hidden>Seu app de e-mail abriu com a mensagem pronta. Se nada apareceu, use o endereço ao lado.</span>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <a href="#angelo">Angelo Jr</a>
+    <nav class="rodape__redes" aria-label="Redes">
       <a href="https://github.com/AngeloJR-web" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/angelo-junior-9b7a9237a/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="mailto:angeloDev1@outlook.com">E-mail</a>
-    </div>
-  </dialog>
-
-  <div class="lateral" aria-hidden="true"><span class="lateral__marcador"></span><span class="lateral__etiqueta">Apresentação</span></div>
-  <nav class="sociais" aria-label="Redes">
-    <a href="https://github.com/AngeloJR-web" target="_blank" rel="noopener" aria-label="GitHub do Angelo"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
-    <a href="https://www.linkedin.com/in/angelo-junior-9b7a9237a/" target="_blank" rel="noopener" aria-label="LinkedIn do Angelo"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
-    <a href="mailto:angeloDev1@outlook.com" aria-label="E-mail do Angelo"><svg aria-hidden="true"><use href="#i-email"/></svg></a>
-  </nav>
-
-  <main id="conteudo">
-    <h1 class="so-leitor">Angelo, desenvolvedor de apps desktop</h1>
-
-    <section class="palco" id="slides" aria-roledescription="carrossel" aria-label="Projetos do Angelo">
-      <article class="slide" id="angelo" style="--escurecer: .5" data-nome="Apresentação" data-etiqueta="Apresentação" data-abre="sobre.html" data-foto="assets/img/slides/angelo" data-foco="50% 50%" data-materia-titulo="Angelo, desenvolvedor de apps desktop" data-materia-italico="Sou estudante do 4º ano de Ciência da Computação e construo apps desktop que rodam direto na máquina da pessoa, com os dados sob o controle de quem usa.">
-        <p class="slide__cima">Olá, eu sou o</p>
-        <h2 class="slide__titulo"><a href="sobre.html">Angelo</a></h2>
-        <span class="slide__linha" aria-hidden="true"></span>
-        <p class="slide__negrito">Desenvolvedor de apps desktop</p>
-        <p class="slide__texto">Apps desktop nativos, automação e arquiteturas seguras. Cinco apps para Windows. Todos guardam os dados no computador de quem usa.</p>
-      </article>
-
-      <article class="slide" id="vaultcore" data-nome="VaultCore" data-etiqueta="Senhas" data-abre="projetos/vaultcore.html" data-tela="assets/img/telas/vaultcore.webp" data-foco="50% 50%" data-materia-titulo="Senhas guardadas só no seu computador" data-materia-italico="Gerenciador de senhas para Windows, sem conta e sem nuvem.">
-        <p class="slide__cima">Cofre de senhas</p>
-        <h2 class="slide__titulo"><a href="projetos/vaultcore.html">VaultCore</a></h2>
-        <span class="slide__linha" aria-hidden="true"></span>
-        <p class="slide__negrito">Rust · Tauri · React · TypeScript</p>
-        <p class="slide__texto">Gerenciador de senhas para Windows, sem conta e sem nuvem. O cofre fica cifrado no seu disco e o app se atualiza sozinho com pacotes assinados.</p>
-      </article>
-
-      <article class="slide" id="master-dashboard" data-nome="Master Dashboard" data-etiqueta="RPG" data-abre="projetos/master-dashboard.html" data-tela="assets/img/telas/master.webp" data-foco="50% 50%" data-materia-titulo="Mesa virtual para campanhas de Ordem Paranormal" data-materia-italico="App desktop para mestres de RPG conduzirem campanhas do sistema Ordem Paranormal, com tudo que a sessão precisa em uma tela só.">
-        <p class="slide__cima">Master</p>
-        <h2 class="slide__titulo"><a href="projetos/master-dashboard.html">Dashboard</a></h2>
-        <span class="slide__linha" aria-hidden="true"></span>
-        <p class="slide__negrito">Tauri · Rust · React · Three.js</p>
-        <p class="slide__texto">App desktop para mestres de RPG conduzirem campanhas do sistema Ordem Paranormal, com tudo que a sessão precisa em uma tela só.</p>
-      </article>
-
-      <article class="slide" id="doramarank" style="--escurecer: .58" data-nome="DoramaRank" data-etiqueta="Séries" data-abre="projetos/doramarank.html" data-tela="assets/img/telas/dorama.webp" data-foco="50% 50%" data-materia-titulo="Seu catálogo pessoal de doramas" data-materia-italico="App desktop para acompanhar séries asiáticas.">
-        <p class="slide__cima">Catálogo de doramas</p>
-        <h2 class="slide__titulo"><a href="projetos/doramarank.html">DoramaRank</a></h2>
-        <span class="slide__linha" aria-hidden="true"></span>
-        <p class="slide__negrito">Electron · JavaScript · SQLite · Chart.js</p>
-        <p class="slide__texto">App desktop para acompanhar séries asiáticas. Ele busca pôster, sinopse e elenco no TMDB e guarda tudo em um banco local.</p>
-      </article>
-
-      <article class="slide" id="fii-tracker" data-nome="FII Tracker" data-etiqueta="Investimentos" data-abre="projetos/fii-tracker.html" data-tela="assets/img/telas/fii.webp" data-foco="50% 50%" data-materia-titulo="Sua carteira de fundos imobiliários, sem nuvem" data-materia-italico="App desktop para acompanhar fundos imobiliários, com cotações da B3 atualizadas em segundo plano e dados cifrados no seu computador.">
-        <p class="slide__cima">Carteira de fundos</p>
-        <h2 class="slide__titulo"><a href="projetos/fii-tracker.html">FII Tracker</a></h2>
-        <span class="slide__linha" aria-hidden="true"></span>
-        <p class="slide__negrito">Tauri · Rust · JavaScript · Chart.js</p>
-        <p class="slide__texto">App desktop para acompanhar fundos imobiliários, com cotações da B3 atualizadas em segundo plano e dados cifrados no seu computador.</p>
-      </article>
-
-      <article class="slide" id="parcelas" data-nome="Parcelas" data-etiqueta="Finanças" data-abre="projetos/parcelas.html" data-tela="assets/img/telas/parcelas.webp" data-foco="50% 50%" data-materia-titulo="Cada parcela do cartão no lugar certo" data-materia-italico="App desktop para controlar gastos no cartão de crédito: registra compras, divide as parcelas e mostra o que vem em cada fatura.">
-        <p class="slide__cima">Controle do cartão</p>
-        <h2 class="slide__titulo"><a href="projetos/parcelas.html">Parcelas</a></h2>
-        <span class="slide__linha" aria-hidden="true"></span>
-        <p class="slide__negrito">Electron · React · TypeScript · SQLite</p>
-        <p class="slide__texto">App desktop para controlar gastos no cartão de crédito: registra compras, divide as parcelas e mostra o que vem em cada fatura.</p>
-      </article>
-    </section>
-
-    <div class="paginacao" aria-hidden="true"><span class="paginacao__atual"><span>I</span></span><span class="paginacao__linha"></span><span class="paginacao__total">VI</span></div>
-
-    <button class="segurar" type="button" aria-label="Abrir a página Sobre">
-      <svg class="segurar__svg" viewBox="0 0 100 100" aria-hidden="true">
-        <circle class="segurar__anel" cx="50" cy="50" r="49"/>
-        <circle class="segurar__disco" cx="50" cy="50" r="40"/>
-        <circle class="segurar__progresso" cx="50" cy="50" r="49" pathLength="1"/>
-        <line class="segurar__diagonal" x1="5.3" y1="94.7" x2="94.7" y2="5.3"/>
-      </svg>
-      <span class="segurar__texto segurar__texto--clique">Clique e segure</span>
-      <span class="segurar__texto segurar__texto--toque">Toque e segure</span>
-    </button>
-
-    <p id="anuncio" class="so-leitor" aria-live="polite"></p>
-  </main>
-
-  <div class="cortina" aria-hidden="true"><div class="cortina__materia"></div></div>
+    </nav>
+  </footer>
 
   <script defer src="assets/vendor/gsap/gsap.min.js"></script>
   <script defer src="assets/vendor/gsap/SplitText.min.js"></script>
-  <script defer src="assets/vendor/gsap/CustomEase.min.js"></script>
-  <script defer src="assets/vendor/gsap/Observer.min.js"></script>
-  <script type="module" src="assets/js/carrossel.js"></script>
+  <script type="module" src="assets/js/inicio.js"></script>
 </body>
 </html>

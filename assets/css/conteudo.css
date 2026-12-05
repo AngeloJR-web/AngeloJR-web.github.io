@@ -1,0 +1,238 @@
+/* Seções de texto: Sobre, contato e páginas de projeto. */
+
+.conteudo { position: relative; padding: 0 var(--margem) clamp(5rem, 14vh, 9rem); }
+
+.materia__secao {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding-top: clamp(4.5rem, 12vh, 8rem);
+}
+.materia__secao > h2 {
+  margin-bottom: clamp(1.75rem, 4vh, 2.75rem);
+  font-size: clamp(2.125rem, 1.25rem + 3vw, 3.5rem);
+  letter-spacing: -.025em;
+}
+.materia__secao > p { max-width: 42rem; color: var(--texto-2); }
+.materia__secao > p + p { margin-top: 1em; }
+
+/* Blocos com título e texto, separados por uma linha fina em cima. */
+.materia__blocos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 2.75rem 2.25rem;
+  padding: 0;
+  list-style: none;
+}
+.materia__blocos > li { padding-top: 1.25rem; border-top: 1px solid var(--linha); }
+.materia__blocos h3 { margin-bottom: .6rem; font-size: 1.25rem; font-weight: 400; letter-spacing: -.01em; }
+.materia__blocos h3 a { text-decoration: none; }
+.materia__blocos h3 a:hover { color: var(--destaque); }
+.materia__blocos p { color: var(--texto-2); font-size: 1rem; }
+.materia__blocos p + p { margin-top: .6rem; }
+
+.materia__pilha {
+  font-family: var(--fonte-mono);
+  font-size: .75rem !important;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.materia__provas { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; }
+.materia__provas a, .grade__link { color: var(--texto); }
+.materia__provas a:hover, .grade__link:hover { color: var(--destaque); }
+
+/* Em resumo */
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 2rem;
+  margin-bottom: clamp(3rem, 8vh, 4.5rem);
+  padding: 0;
+  list-style: none;
+  color: var(--texto-2);
+}
+.numeros__valor {
+  display: block;
+  margin-bottom: .5rem;
+  color: var(--texto);
+  font-family: var(--fonte-mono);
+  font-size: clamp(2.75rem, 2rem + 3vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+.temas { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
+.temas a {
+  display: inline-block;
+  padding: .4rem .85rem;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  color: var(--texto-2);
+  font-size: .875rem;
+  text-decoration: none;
+  transition: color .2s, border-color .2s;
+}
+.temas a:hover { border-color: var(--texto-2); color: var(--texto); }
+
+/* Quem sou */
+.materia__quem {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+  align-items: start;
+}
+.materia__quem img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
+.materia__quem p { max-width: 38rem; font-size: clamp(1.0625rem, 1rem + .35vw, 1.3125rem); }
+.materia__quem p + p { margin-top: 1em; }
+@media (max-width: 640px) {
+  .materia__quem { grid-template-columns: 1fr; }
+  .materia__quem img { max-width: 15rem; }
+}
+
+/* Agora */
+.materia__atualizado {
+  margin-bottom: 1.5rem;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.materia__lista { display: grid; gap: .8rem; max-width: 44rem; padding: 0; list-style: none; }
+.materia__lista li { position: relative; padding-left: 1.6rem; }
+.materia__lista li::before { content: ''; position: absolute; top: .8em; left: 0; width: .65rem; height: 1px; background: var(--destaque); }
+
+/* Trajetória */
+.grade { padding: 0; list-style: none; }
+.trajetoria .grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr));
+  gap: 2.5rem 1.5rem;
+}
+.grade__capitulo { display: grid; gap: .9rem; }
+.trajetoria .grade__cartao { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 2px; background: #0b0e0f; }
+.trajetoria .grade__cartao img { width: 100%; height: 100%; object-fit: cover; }
+.grade__rotulo {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 3rem .9rem .85rem;
+  background: linear-gradient(rgba(5, 6, 7, 0), rgba(5, 6, 7, .94) 70%);
+  font-family: var(--fonte-mono);
+  font-size: .6875rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.grade__legenda { display: grid; gap: .45rem; justify-items: start; }
+.grade__legenda p { color: var(--texto-2); font-size: .9375rem; }
+.grade__link { font-size: .9375rem; }
+
+/* Contato */
+.contato__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+.contato__grade > div > p { max-width: 30rem; color: var(--texto-2); }
+.contato__canais { margin-top: 2rem; }
+.contato__canais > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: .9rem 0;
+  border-top: 1px solid var(--linha);
+}
+.contato__canais > div:last-child { border-bottom: 1px solid var(--linha); }
+.contato__canais dt {
+  color: var(--texto-2);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.contato__canais dd { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 0; overflow-wrap: anywhere; }
+.contato__canais a { text-decoration: none; }
+.contato__canais a:hover { color: var(--destaque); }
+.contato__copiar {
+  min-height: 0;
+  padding: .45em .95em;
+  border-color: var(--linha);
+  background: transparent;
+  color: var(--texto-2);
+  font-size: .8125rem;
+}
+.contato__copiar:hover { border-color: var(--texto-2); background: transparent; color: var(--texto); }
+@media (max-width: 800px) {
+  .contato__grade { grid-template-columns: 1fr; }
+}
+
+.formulario { display: grid; gap: 1.25rem; }
+.formulario__campo { display: grid; gap: .45rem; }
+.formulario label { color: var(--texto-2); font-size: .875rem; }
+.formulario input, .formulario select, .formulario textarea {
+  width: 100%;
+  padding: .85rem 1rem;
+  border: 1px solid rgba(233, 241, 238, .22);
+  border-radius: 2px;
+  background: rgba(233, 241, 238, .03);
+  color: var(--texto);
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: border-color .2s;
+}
+.formulario select option { background: var(--fundo); }
+.formulario textarea { min-height: 9rem; resize: vertical; }
+.formulario ::placeholder { color: rgba(159, 174, 169, .75); }
+.formulario :is(input, select, textarea):hover { border-color: rgba(233, 241, 238, .4); }
+.formulario :is(input, select, textarea):focus-visible { border-color: var(--destaque); outline-offset: 2px; }
+.formulario [aria-invalid="true"] { border-color: #FF9E8F; }
+.formulario__erro { color: #FF9E8F; font-size: .875rem; }
+.formulario__fim { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: .25rem; }
+.formulario__sucesso { max-width: 26rem; color: var(--destaque); font-size: .9375rem; }
+.treme { animation: treme .4s; }
+@keyframes treme {
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+/* Páginas de projeto: ficha, ações, nota e próximo projeto. */
+.materia__ficha dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 1.5rem 2rem;
+}
+.materia__ficha dl > div { padding-top: .9rem; border-top: 1px solid var(--linha); }
+.materia__ficha dt {
+  margin-bottom: .35rem;
+  color: var(--texto-2);
+  font-family: var(--fonte-mono);
+  font-size: .6875rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.materia__ficha dd { margin: 0; }
+.materia__acoes { display: flex; flex-wrap: wrap; gap: .75rem; }
+.materia__nota { color: var(--texto-2); font-size: .875rem; }
+.materia__proximo {
+  display: grid;
+  gap: 1rem;
+  max-width: 68rem;
+  margin: clamp(5rem, 14vh, 9rem) auto 0;
+  padding-top: 2rem;
+  border-top: 1px solid var(--linha);
+}
+.materia__proximo-rotulo {
+  color: var(--texto-2);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.materia__proximo a { display: grid; gap: .6rem; justify-items: start; text-decoration: none; }
+.materia__proximo-nome {
+  font-size: clamp(2.5rem, 1.5rem + 4.5vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -.035em;
+  transition: color .2s;
+}
+.materia__proximo a:hover .materia__proximo-nome { color: var(--destaque); }
+.materia__proximo-frase { color: var(--texto-2); }
