@@ -1,0 +1,116 @@
+/* Páginas de projeto: cabeça, grade de telas com a abertura em pontos e a tela ampliada. */
+
+.materia { padding: calc(var(--topo) + clamp(1.5rem, 5vh, 3.5rem)) var(--margem) clamp(5rem, 14vh, 9rem); }
+.materia > * { max-width: 68rem; margin-inline: auto; }
+
+.projeto__voltar {
+  display: flex;
+  width: 100%;
+  color: var(--texto-2);
+  font-size: .9375rem;
+  text-decoration: none;
+  transition: color .2s;
+}
+.projeto__voltar:hover { color: var(--destaque); }
+
+.materia__cabeca { margin-top: clamp(1.5rem, 5vh, 3rem); }
+.materia__titulo {
+  max-width: 17ch;
+  font-size: clamp(2.5rem, 1.25rem + 4.4vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -.035em;
+}
+.materia__linha { display: block; width: 3rem; height: 1px; margin: 1.75rem 0 1.25rem; background: var(--destaque); }
+.materia__italico { max-width: 40rem; color: var(--texto-2); font-size: clamp(1.0625rem, 1rem + .4vw, 1.3125rem); }
+
+/* Grade de telas: a primeira ocupa a largura toda e se monta em pontos. */
+.materia > .grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.75rem, 2vw, 1.25rem);
+  margin-top: clamp(2.5rem, 7vh, 4rem);
+}
+.materia > .grade > :first-child { position: relative; grid-column: 1 / -1; }
+.materia .grade__cartao {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: inherit;
+  box-shadow: 0 0 0 1px var(--linha);
+  cursor: zoom-in;
+}
+.materia .grade__cartao img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .5s; }
+.materia .grade__cartao:hover img { transform: scale(1.015); }
+.grade__icone {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: .5rem;
+  border-radius: 999px;
+  background: rgba(5, 6, 7, .72);
+  color: var(--texto);
+}
+.materia__nota { margin-top: .9rem; }
+.materia__ficha { margin-top: clamp(3rem, 8vh, 5rem); }
+.materia__acoes { margin-top: 2rem; }
+@media (max-width: 640px) {
+  .materia > .grade { grid-template-columns: 1fr; }
+}
+
+.pontos { display: none; }
+.com-pontos .pontos {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  pointer-events: none;
+}
+/* O print nítido só aparece quando os pontos terminam de montá-lo. */
+.com-pontos .materia > .grade > :first-child .grade__cartao img { opacity: 0; }
+
+/* Tela ampliada */
+.ampliada {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: clamp(3.5rem, 6vw, 4.5rem) clamp(1rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem);
+  border: 0;
+  background: rgba(5, 6, 7, .95);
+  color: var(--texto);
+}
+.ampliada[open] { display: grid; place-items: center; align-content: center; gap: 1rem; }
+.ampliada::backdrop { background: rgba(5, 6, 7, .6); }
+.ampliada__imagem { width: auto; max-width: min(100%, 1600px); max-height: calc(100vh - 9rem); border-radius: 3px; }
+.ampliada__legenda { color: var(--texto-2); font-size: .9375rem; text-align: center; }
+.ampliada__fechar {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texto);
+  cursor: pointer;
+  transition: border-color .2s;
+}
+.ampliada__fechar:hover { border-color: var(--texto-2); }
+.ampliada__fechar svg { width: 1.25rem; height: 1.25rem; }
+
+.rodape__redes { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
