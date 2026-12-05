@@ -20,9 +20,9 @@ export function etapa(progresso, total) {
   return { de: total + 1, para: total + 1, mistura: 0, nitida: 0, texto: 0, atual: -1 };
 }
 
-// Onde o rosto e os prints ficam na tela: à direita no computador, em cima no celular.
+// Onde o rosto e os prints ficam na tela: à direita no computador e no celular deitado, em cima no celular em pé.
 export function caixas(largura, altura) {
-  if (largura < 700) {
+  if (largura < 700 && altura >= largura) {
     return {
       rosto: { cx: largura / 2, cy: altura * 0.3, w: largura * 0.7 },
       tela: { cx: largura / 2, cy: altura * 0.3, w: largura * 0.92 },

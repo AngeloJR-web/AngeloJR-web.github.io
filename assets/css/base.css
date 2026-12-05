@@ -48,6 +48,12 @@ p { text-wrap: pretty; }
 
 ::selection { background: var(--destaque); color: var(--fundo); }
 :focus-visible { outline: 1px solid var(--destaque); outline-offset: 4px; }
+/* Seções que recebem o foco depois de um link interno não ganham contorno: quem lê o foco é o leitor de tela. */
+[tabindex="-1"]:focus { outline: none; }
+/* Celular deitado: cabeçalho mais baixo, para sobrar altura. */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root { --topo: 3.25rem; }
+}
 
 .so-leitor {
   position: absolute !important;

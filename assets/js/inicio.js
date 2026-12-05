@@ -1,15 +1,13 @@
 // Página inicial: o rosto em pontos na abertura e, ao rolar, os mesmos pontos montando o print de cada app.
 import { criarPontos } from './pontos/pontos.js';
 import { etapa, caixas, progressoDaRolagem, rolagemPara } from './pontos/etapas.js';
+import { criarLaco } from './laco.js';
 import { revelarAoRolar } from './revelar.js';
 import { iniciarFormulario } from './formulario.js';
 
 const raiz = document.documentElement;
 const parametros = new URLSearchParams(location.search);
 const reduzirMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-iniciarFormulario(document.querySelector('[data-form]'));
-revelarAoRolar({ reduzirMovimento });
 
 const canvas = document.querySelector('.pontos');
 const secao = document.getElementById('projetos');
@@ -22,9 +20,21 @@ const TOTAL = etapas.length;
 const ESTRELAS = TOTAL + 1; // desenhos: 0 é o rosto, de 1 a 5 os apps, 6 as estrelas
 const PASSO = 1000 / 60;
 
+let animado = false;
+const laco = criarLaco(quadro);
+
+// Volta ao layout sem pontos e desfaz o que o laço escreveu nas etapas, para nada ficar invisível.
 function semPontos() {
+  animado = false;
+  laco.parar();
   raiz.classList.remove('com-pontos', 'rosto-parado');
   raiz.classList.add('sem-pontos');
+  for (const el of [...textos, ...telas]) {
+    el.style.removeProperty('opacity');
+    el.style.removeProperty('--desvio');
+    el.style.removeProperty('--meio');
+    el.classList.remove('ativo');
+  }
 }
 
 let pontos = null;
@@ -34,7 +44,8 @@ if (!parametros.has('sem-webgl')) {
 }
 if (!pontos) semPontos();
 else if (reduzirMovimento) raiz.classList.add('sem-pontos');
-const animado = Boolean(pontos) && !reduzirMovimento;
+animado = Boolean(pontos) && !reduzirMovimento;
+const usaCanvas = () => animado || raiz.classList.contains('rosto-parado');
 
 let largura = 1;
 let altura = 1;
@@ -49,6 +60,7 @@ function medir() {
   raiz.style.setProperty('--tela-cx', `${caixa.tela.cx}px`);
   raiz.style.setProperty('--tela-cy', `${caixa.tela.cy}px`);
   raiz.style.setProperty('--tela-w', `${caixa.tela.w}px`);
+  for (const t of textos) t.style.setProperty('--meio', `${Math.round(t.offsetHeight / 2)}px`);
 }
 
 const topoDaSecao = () => secao.getBoundingClientRect().top + scrollY;
@@ -57,6 +69,15 @@ const progresso = () => progressoDaRolagem(scrollY, topoDaSecao(), alturaDaEtapa
 function irPara(k, comportamento = 'instant') {
   scrollTo({ top: rolagemPara(k, 0.6, topoDaSecao(), alturaDaEtapa, altura), behavior: comportamento });
 }
+
+const lerHash = texto => {
+  try {
+    return decodeURIComponent(texto);
+  } catch {
+    return '';
+  }
+};
+const etapaDoId = id => (id === 'projetos' ? 0 : etapas.findIndex(e => e.id === id));
 
 /* ---------- Textos e prints de cada etapa ---------- */
 
@@ -93,7 +114,6 @@ function mostrar(e) {
 /* ---------- Laço ---------- */
 
 let mouse = null;
-let rodando = false;
 let anterior = 0;
 let acumulado = 0;
 let tempo = 0;
@@ -105,10 +125,8 @@ function passo() {
   mostrar(e);
 }
 
-// A física anda 60 passos por segundo, mesmo em telas de 120 Hz; depois de uma pausa, o passo não passa de 50 ms.
+// A física anda até 60 passos por segundo, também em telas de 120 Hz; depois de uma pausa, o passo não passa de 50 ms.
 function quadro(agora) {
-  if (!rodando) return;
-  requestAnimationFrame(quadro);
   acumulado += Math.min(50, agora - anterior);
   anterior = agora;
   if (acumulado < PASSO * 0.9) {
@@ -120,13 +138,12 @@ function quadro(agora) {
 }
 
 function iniciar() {
-  if (rodando || !animado || document.hidden) return;
-  rodando = true;
+  if (laco.rodando || !animado || document.hidden) return;
   anterior = performance.now();
   acumulado = PASSO;
-  requestAnimationFrame(quadro);
+  laco.iniciar();
 }
-const parar = () => { rodando = false; };
+const parar = () => laco.parar();
 
 /* ---------- Amostras: o rosto primeiro, depois as estrelas e os prints, um por vez ---------- */
 
@@ -145,7 +162,6 @@ async function amostrar() {
     prontos.add(0);
   } catch {
     semPontos();
-    parar();
     return;
   }
   if (!animado) {
@@ -168,46 +184,56 @@ async function amostrar() {
   }
 }
 
+// O foco vai junto com a rolagem, para o Tab e o leitor de tela continuarem do destino.
+function focar(el) {
+  if (!el.matches('a[href], button, input, select, textarea, [tabindex]')) el.setAttribute('tabindex', '-1');
+  el.focus({ preventScroll: true });
+}
+
 /* ---------- Início ---------- */
 
 if (pontos) {
   medir();
+  // As fontes mudam a altura dos textos; mede de novo quando elas chegam.
+  document.fonts?.ready.then(() => { if (animado) medir(); });
 
   if (animado) {
     // Links antigos para uma etapa (#fii-tracker) caem com ela já montada, também quando só o # muda.
-    const etapaDoEndereco = () => {
-      const id = decodeURIComponent(location.hash.slice(1));
-      return id === 'projetos' ? 0 : etapas.findIndex(e => e.id === id);
-    };
-    const k = etapaDoEndereco();
+    const k = etapaDoId(lerHash(location.hash.slice(1)));
     if (k >= 0) irPara(k);
     addEventListener('hashchange', () => {
-      const etapaNova = etapaDoEndereco();
-      if (etapaNova >= 0) irPara(etapaNova);
+      const etapaNova = etapaDoId(lerHash(location.hash.slice(1)));
+      if (animado && etapaNova >= 0) irPara(etapaNova);
     });
     let mexeu = false;
     for (const tipo of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(tipo, () => { mexeu = true; }, { once: true, passive: true });
-    addEventListener('load', () => { if (k >= 0 && !mexeu) irPara(k); }, { once: true });
+    addEventListener('load', () => { if (animado && k >= 0 && !mexeu) irPara(k); }, { once: true });
 
     // Links internos rolam com suavidade; os de projetos param no meio da etapa, com o texto à mostra.
     // (Sem scroll-behavior no CSS: assim, abrir a página já com #sobre não atravessa o site inteiro.)
     document.addEventListener('click', evento => {
+      if (!animado) return;
       const link = evento.target instanceof Element && evento.target.closest('a[href^="#"]');
       if (!link || link.classList.contains('pular') || evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
-      const id = decodeURIComponent(link.getAttribute('href').slice(1));
-      const k = id === 'projetos' ? 0 : etapas.findIndex(e => e.id === id);
+      const id = lerHash(link.getAttribute('href').slice(1));
+      const destino = etapaDoId(id);
       const alvo = document.getElementById(id);
-      if (k < 0 && !alvo) return;
+      if (destino < 0 && !alvo) return;
       evento.preventDefault();
       history.pushState(null, '', `#${id}`);
-      if (k >= 0) irPara(k, 'smooth');
-      else alvo.scrollIntoView({ behavior: 'smooth' });
+      if (destino >= 0) {
+        irPara(destino, 'smooth');
+        focar(etapas[destino]);
+      } else {
+        alvo.scrollIntoView({ behavior: 'smooth' });
+        focar(alvo);
+      }
     });
 
     // Pelo teclado, o foco no link de uma etapa leva até ela, com o texto à mostra.
     secao.addEventListener('focusin', evento => {
-      const k = etapas.findIndex(e => e.contains(evento.target));
-      if (k >= 0 && evento.target.matches(':focus-visible')) irPara(k);
+      const destino = etapas.findIndex(e => e.contains(evento.target));
+      if (animado && destino >= 0 && evento.target !== etapas[destino] && evento.target.matches(':focus-visible')) irPara(destino);
     });
 
     const tocar = (x, y) => { mouse = { x, y }; };
@@ -227,15 +253,18 @@ if (pontos) {
     iniciar();
   }
 
+  // No celular, a barra do navegador aparece e some ao rolar; o canvas (100lvh) não muda, então nada é refeito.
   let espera;
   addEventListener('resize', () => {
     clearTimeout(espera);
     espera = setTimeout(() => {
+      if (!usaCanvas() || (canvas.clientWidth === largura && canvas.clientHeight === altura)) return;
       pontos.redimensionar();
       medir();
       pontos.posicionar(0, caixa.rosto);
       for (let k = 1; k <= TOTAL; k++) pontos.posicionar(k, caixa.tela);
-      if (!animado) pontos.quadro({ de: 0, para: 0, mistura: 0 });
+      if (animado) passo();
+      else pontos.quadro({ de: 0, para: 0, mistura: 0 });
     }, 200);
   });
 
@@ -243,4 +272,19 @@ if (pontos) {
 
   // ?passos: avança quadros à mão, para conferir a página quando o navegador não anima.
   if (parametros.has('passos')) window.__avancar = n => { for (let i = 0; i < n; i++) passo(); };
+}
+
+// O script do <head> confere esta marca no load: sem ela, a página volta ao layout sem pontos.
+raiz.classList.add('pronto');
+
+// Partes que não podem esconder a página se falharem (por exemplo, quando o GSAP não carrega).
+try {
+  iniciarFormulario(document.querySelector('[data-form]'));
+} catch (erro) {
+  console.error(erro);
+}
+try {
+  revelarAoRolar({ reduzirMovimento });
+} catch (erro) {
+  console.error(erro);
 }

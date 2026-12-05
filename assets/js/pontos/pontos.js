@@ -98,9 +98,12 @@ export function criarPontos(canvas, { maximo, parado = false }) {
     L = Math.max(1, canvas.clientWidth || innerWidth);
     A = Math.max(1, canvas.clientHeight || innerHeight);
     dpr = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(L * dpr);
-    canvas.height = Math.round(A * dpr);
-    gl.viewport(0, 0, canvas.width, canvas.height);
+    const w = Math.round(L * dpr);
+    const h = Math.round(A * dpr);
+    // Regravar o tamanho apaga o canvas, então só regrava quando ele muda.
+    if (canvas.width !== w) canvas.width = w;
+    if (canvas.height !== h) canvas.height = h;
+    gl.viewport(0, 0, w, h);
   };
   medir();
 
@@ -245,6 +248,7 @@ export function criarPontos(canvas, { maximo, parado = false }) {
     }
     const soEstrelas = a === b && a.estrelas;
 
+    let mudou = true;
     if (parado) {
       const alvo = t >= 0.5 ? b : a;
       estado.pos.set(alvo.alvo);
@@ -255,10 +259,14 @@ export function criarPontos(canvas, { maximo, parado = false }) {
       // Nas estrelas o tempo da física fica parado, para os pontos sossegarem e a física poder dormir.
       avancar(estado, { de: a.alvo, para: b.alvo, mistura: t, mouse, tempo: soEstrelas ? tempoCongelado : tempo });
       if (soEstrelas && velocidadeMedia() < 0.01) dormindo = true;
+    } else {
+      mudou = false; // física dormindo: as posições na placa de vídeo já estão certas
     }
 
-    gl.bindBuffer(gl.ARRAY_BUFFER, bufPos);
-    gl.bufferSubData(gl.ARRAY_BUFFER, 0, estado.pos);
+    if (mudou) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufPos);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, estado.pos);
+    }
     ligar(loc.pos, bufPos, 2);
     ligar(loc.de, a.buffer, 4);
     ligar(loc.para, b.buffer, 4);

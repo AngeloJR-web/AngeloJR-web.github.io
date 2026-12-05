@@ -20,6 +20,10 @@ if (ampliada) {
     imagem.src = botao.dataset.ampliar;
     imagem.alt = botao.dataset.legenda;
     legenda.textContent = botao.dataset.legenda;
+    if (!gsap) {
+      ampliada.showModal(); // sem o GSAP, abre sem animação
+      return;
+    }
     gsap.killTweensOf([ampliada, imagem]); // reabrir durante a saída não deixa o fechamento pendente
     ampliada.showModal();
     if (reduzirMovimento) {
@@ -33,6 +37,10 @@ if (ampliada) {
 
   // Ao fechar, o navegador devolve o foco ao cartão que abriu a tela.
   const fechar = () => {
+    if (!gsap) {
+      ampliada.close();
+      return;
+    }
     gsap.to(ampliada, {
       opacity: 0,
       duration: 0.2,
@@ -55,8 +63,13 @@ if (ampliada) {
 
 /* ---------- Revelar ao rolar ---------- */
 
-const cartoes = [...document.querySelectorAll('.grade__item')].slice(1);
-revelarAoRolar({ cartoes: cartoes.filter(el => el.getBoundingClientRect().top >= innerHeight), reduzirMovimento });
+// Se falhar (por exemplo, sem o GSAP), a página segue sem as animações ao rolar.
+try {
+  const cartoes = [...document.querySelectorAll('.grade__item')].slice(1);
+  revelarAoRolar({ cartoes: cartoes.filter(el => el.getBoundingClientRect().top >= innerHeight), reduzirMovimento });
+} catch (erro) {
+  console.error(erro);
+}
 
 /* ---------- Abertura: o primeiro print se monta em pontos ---------- */
 
@@ -74,6 +87,8 @@ let pontos = null;
 if (canvas && print && !parametros.has('sem-webgl') && !reduzirMovimento) pontos = criarPontos(canvas, { maximo: innerWidth < 700 ? 8000 : 25000 });
 if (!pontos) semPontos();
 else montar();
+// O script do <head> confere esta marca no load: sem ela, a página volta ao print sem pontos.
+raiz.classList.add('pronto');
 
 function montar() {
   const caixa = () => ({ cx: canvas.clientWidth / 2, cy: canvas.clientHeight / 2, w: canvas.clientWidth });
@@ -105,8 +120,10 @@ function montar() {
   };
 
   function comecar() {
-    pontos.desenharEstrelas(0); // a origem: pontos espalhados e apagados
-    if (!pontos.desenharImagem(1, print, caixa(), 'tela')) {
+    try {
+      pontos.desenharEstrelas(0); // a origem: pontos espalhados e apagados
+      if (!pontos.desenharImagem(1, print, caixa(), 'tela')) throw new Error('print sem pontos');
+    } catch {
       semPontos();
       return;
     }
