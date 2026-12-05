@@ -86,7 +86,11 @@ function semPontos() {
 let pontos = null;
 if (canvas && print && !parametros.has('sem-webgl') && !reduzirMovimento) pontos = criarPontos(canvas, { maximo: innerWidth < 700 ? 8000 : 25000 });
 if (!pontos) semPontos();
-else montar();
+else {
+  // Se a placa de vídeo perder o canvas (comum no celular em segundo plano), o print nítido aparece direto.
+  canvas.addEventListener('webglcontextlost', semPontos);
+  montar();
+}
 // O script do <head> confere esta marca no load: sem ela, a página volta ao print sem pontos.
 raiz.classList.add('pronto');
 
@@ -108,7 +112,7 @@ function montar() {
     const t = Math.min(1, (agora - inicio) / MONTAGEM);
     pontos.quadro({ de: 0, para: 1, mistura: t }, mouse, agora / 1000);
     if (t < 1) return true;
-    print.style.transition = `opacity ${NITIDO}ms`;
+    print.style.transition = `opacity ${NITIDO}ms, transform .5s`; // mantém o zoom ao passar o mouse
     print.style.opacity = '1';
     return agora - inicio < MONTAGEM + NITIDO + 100;
   }

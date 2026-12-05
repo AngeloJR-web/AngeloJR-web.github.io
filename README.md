@@ -32,16 +32,17 @@ Imagens:
 - `assets/img/angelo.webp`: minha foto, que vira o rosto em pontos;
 - `assets/img/og/`: as imagens que aparecem quando alguém compartilha o link, em 1200 × 630.
 
-Sem WebGL, ou com "reduzir movimento" ligado no sistema, o site mostra a foto e os prints direto. Pra ver essa versão, é só pôr `?sem-webgl` no endereço.
+Sem WebGL, o site mostra a foto e os prints direto. Pra ver essa versão, é só pôr `?sem-webgl` no endereço. Com "reduzir movimento" ligado no sistema, o rosto aparece parado na abertura e os projetos ficam um embaixo do outro, com os prints.
 
 O formulário de contato não precisa de servidor. Ele abre o app de e-mail de quem está visitando, com a mensagem pronta para o endereço que está em `data-email`.
 
 ### Pra adicionar um projeto
 
-1. Copio um `<article class="etapa">` no `index.html` e troco o `id`, os textos, o link e o `data-tela`.
-2. Coloco o print principal do app em `assets/img/telas/` (1600 × 1000).
+1. Copio um `<article class="etapa">` no `index.html` e troco o `id`, os textos e o link.
+2. Coloco o print principal do app em `assets/img/telas/` (1600 × 1000) e aponto pra ele o `data-tela` da etapa e o `src` da imagem `etapa__tela`, com um `alt` que descreva a tela.
 3. Atualizo o total do contador ("/ 05") no `index.html`.
-4. Copio uma página de `projetos/`, troco o conteúdo e acerto o "Próximo projeto" da página anterior.
+4. Copio uma página de `projetos/`, troco o conteúdo e acerto o "Próximo projeto" da página anterior. O primeiro print da grade precisa ser o mesmo do `data-tela`.
+5. Ponho a página nova no `sitemap.xml`.
 
 ## Publicação
 

@@ -1,6 +1,6 @@
 // Página inicial: o rosto em pontos na abertura e, ao rolar, os mesmos pontos montando o print de cada app.
 import { criarPontos } from './pontos/pontos.js';
-import { etapa, caixas, progressoDaRolagem, rolagemPara } from './pontos/etapas.js';
+import { etapa, caixas, progressoDaRolagem, rolagemPara, trocarFaltantes } from './pontos/etapas.js';
 import { criarLaco } from './laco.js';
 import { revelarAoRolar } from './revelar.js';
 import { iniciarFormulario } from './formulario.js';
@@ -121,7 +121,7 @@ let tempo = 0;
 function passo() {
   tempo += PASSO / 1000;
   const e = etapa(progresso(), TOTAL);
-  pontos.quadro(e, mouse, tempo);
+  pontos.quadro(trocarFaltantes(e, prontos, ESTRELAS), mouse, tempo);
   mostrar(e);
 }
 
@@ -193,13 +193,18 @@ function focar(el) {
 /* ---------- Início ---------- */
 
 if (pontos) {
+  // Se a placa de vídeo perder o canvas (comum no celular em segundo plano), a página mostra a foto e os prints.
+  canvas.addEventListener('webglcontextlost', semPontos);
   medir();
   // As fontes mudam a altura dos textos; mede de novo quando elas chegam.
   document.fonts?.ready.then(() => { if (animado) medir(); });
 
   if (animado) {
     // Links antigos para uma etapa (#fii-tracker) caem com ela já montada, também quando só o # muda.
-    const k = etapaDoId(lerHash(location.hash.slice(1)));
+    // Ao recarregar ou voltar, o navegador devolve a pessoa aonde ela estava, e o # do endereço não manda.
+    const navegacao = performance.getEntriesByType?.('navigation')[0]?.type;
+    const seguirEndereco = navegacao !== 'reload' && navegacao !== 'back_forward';
+    const k = seguirEndereco ? etapaDoId(lerHash(location.hash.slice(1))) : -1;
     if (k >= 0) irPara(k);
     addEventListener('hashchange', () => {
       const etapaNova = etapaDoId(lerHash(location.hash.slice(1)));
@@ -207,7 +212,11 @@ if (pontos) {
     });
     let mexeu = false;
     for (const tipo of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(tipo, () => { mexeu = true; }, { once: true, passive: true });
-    addEventListener('load', () => { if (animado && k >= 0 && !mexeu) irPara(k); }, { once: true });
+    // Fotos e fontes que chegam depois mudam a altura da página; refaz o pulo se a pessoa ainda não mexeu.
+    const carregou = new Promise(ok => addEventListener('load', ok, { once: true }));
+    Promise.all([carregou, document.fonts?.ready]).then(() => {
+      if (animado && k >= 0 && !mexeu) irPara(k);
+    });
 
     // Links internos rolam com suavidade; os de projetos param no meio da etapa, com o texto à mostra.
     // (Sem scroll-behavior no CSS: assim, abrir a página já com #sobre não atravessa o site inteiro.)
@@ -244,6 +253,7 @@ if (pontos) {
       if (toque) tocar(toque.clientX, toque.clientY);
     }, { passive: true });
     addEventListener('touchend', () => { mouse = null; }, { passive: true });
+    addEventListener('touchcancel', () => { mouse = null; }, { passive: true });
     raiz.addEventListener('pointerleave', () => { mouse = null; });
     addEventListener('blur', () => { mouse = null; });
 

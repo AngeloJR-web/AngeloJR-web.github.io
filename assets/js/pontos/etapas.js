@@ -20,6 +20,19 @@ export function etapa(progresso, total) {
   return { de: total + 1, para: total + 1, mistura: 0, nitida: 0, texto: 0, atual: -1 };
 }
 
+// Fração de uma etapa entre o fim do último app e a entrada da próxima seção na tela.
+// Até lá os pontos já viraram estrelas (mistura perto de 0,9), e o texto que chega não passa por cima de pontos claros.
+export const SAIDA = 0.4;
+
+// Desenho ainda não amostrado vira estrelas: os pontos se espalham enquanto o print nítido aparece direto.
+export function trocarFaltantes({ de, para, mistura }, prontos, estrelas) {
+  return {
+    de: prontos.has(de) ? de : estrelas,
+    para: prontos.has(para) ? para : estrelas,
+    mistura,
+  };
+}
+
 // Onde o rosto e os prints ficam na tela: à direita no computador e no celular deitado, em cima no celular em pé.
 export function caixas(largura, altura) {
   if (largura < 700 && altura >= largura) {

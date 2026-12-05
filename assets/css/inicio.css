@@ -99,7 +99,8 @@
 
 /* Projetos com pontos: cada etapa é um trecho de rolagem; o texto fica preso no meio da tela
    e o print nítido fica na mesma caixa dos pontos (as variáveis vêm do inicio.js). */
-.com-pontos .etapa { display: block; min-height: 120vh; padding: 0 var(--margem); }
+.com-pontos { --etapa: 120vh; }
+.com-pontos .etapa { display: block; min-height: var(--etapa); padding: 0 var(--margem); }
 /* --meio é metade da altura do texto, medida no inicio.js: centralizar pelo top (e não com translate -50%)
    faz o sticky segurar o texto no meio da tela por mais tempo. */
 .com-pontos .etapa__texto {
@@ -121,7 +122,8 @@
   box-shadow: none;
   pointer-events: none;
 }
-.com-pontos .projetos__saida { height: 60vh; }
+/* A seção seguinte só entra na tela quando os pontos já viraram estrelas apagadas (SAIDA, no etapas.js). */
+.com-pontos .projetos__saida { height: calc(var(--etapa) * 0.4 + 50vh); }
 .com-pontos .projetos__contador {
   position: fixed;
   bottom: 1.75rem;
@@ -149,7 +151,7 @@
 }
 @media (max-height: 500px) and (orientation: landscape) {
   /* Celular deitado: pouca altura, então o texto das etapas fica menor ao lado do print, e cada etapa rola mais. */
-  .com-pontos .etapa { min-height: 160vh; }
+  .com-pontos { --etapa: 160vh; }
   .com-pontos .etapa__titulo { margin: .2rem 0 .35rem; font-size: 1.6rem; }
   .com-pontos .etapa__texto .etiqueta, .com-pontos .etapa__texto .pilha { font-size: .625rem; letter-spacing: .14em; }
   .com-pontos .etapa__resumo { margin-top: .5rem; font-size: .8125rem; line-height: 1.45; }

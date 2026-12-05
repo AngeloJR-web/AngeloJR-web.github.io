@@ -69,7 +69,7 @@ function montarPrograma(gl) {
 export function criarPontos(canvas, { maximo, parado = false }) {
   let gl = null;
   try {
-    gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+    gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false });
   } catch {
     gl = null;
   }
