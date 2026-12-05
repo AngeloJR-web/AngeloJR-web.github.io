@@ -174,10 +174,17 @@ if (pontos) {
   medir();
 
   if (animado) {
-    // Links antigos para uma etapa (#fii-tracker) caem com ela já montada.
-    const alvo = decodeURIComponent(location.hash.slice(1));
-    const k = alvo === 'projetos' ? 0 : etapas.findIndex(e => e.id === alvo);
+    // Links antigos para uma etapa (#fii-tracker) caem com ela já montada, também quando só o # muda.
+    const etapaDoEndereco = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      return id === 'projetos' ? 0 : etapas.findIndex(e => e.id === id);
+    };
+    const k = etapaDoEndereco();
     if (k >= 0) irPara(k);
+    addEventListener('hashchange', () => {
+      const etapaNova = etapaDoEndereco();
+      if (etapaNova >= 0) irPara(etapaNova);
+    });
     let mexeu = false;
     for (const tipo of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(tipo, () => { mexeu = true; }, { once: true, passive: true });
     addEventListener('load', () => { if (k >= 0 && !mexeu) irPara(k); }, { once: true });
