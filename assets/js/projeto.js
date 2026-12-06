@@ -1,5 +1,7 @@
 // Página de projeto: o print principal se monta em pontos na abertura, e cada tela da grade abre ampliada.
 import { criarPontos } from './pontos/pontos.js';
+import { suave } from './pontos/fisica.js';
+import { mascara } from './varredura.js';
 import { revelarAoRolar } from './revelar.js';
 
 const { gsap } = window;
@@ -73,8 +75,8 @@ try {
 
 /* ---------- Abertura: o primeiro print se monta em pontos ---------- */
 
-const MONTAGEM = 1600; // ms para os pontos irem do espalhado ao print
-const NITIDO = 300; // ms para o print nítido aparecer por cima
+const MONTAGEM = 1600; // ms para os pontos irem do espalhado ao print, de cima para baixo
+const REVELAR = 700; // ms da faixa que revela o print nítido por cima dos pontos
 const canvas = document.querySelector('.grade__item .pontos');
 const print = canvas?.parentElement.querySelector('.grade__cartao img');
 
@@ -110,11 +112,19 @@ function montar() {
   // Um quadro da montagem; `agora` em ms. Devolve false quando acabou.
   function passo(agora) {
     const t = Math.min(1, (agora - inicio) / MONTAGEM);
-    pontos.quadro({ de: 0, para: 1, mistura: t }, mouse, agora / 1000);
-    if (t < 1) return true;
-    print.style.transition = `opacity ${NITIDO}ms, transform .5s`; // mantém o zoom ao passar o mouse
-    print.style.opacity = '1';
-    return agora - inicio < MONTAGEM + NITIDO + 100;
+    // Depois da montagem, uma faixa desce revelando o print nítido, e os pontos se apagam por baixo.
+    const revela = suave(0, 1, (agora - inicio - MONTAGEM) / REVELAR);
+    if (revela > 0) {
+      const m = mascara(revela, 0);
+      print.style.opacity = '1';
+      print.style.maskImage = m;
+      print.style.webkitMaskImage = m;
+    }
+    pontos.quadro({ de: 0, para: 1, mistura: t, alfa: 1 - 0.9 * revela }, mouse, agora / 1000);
+    if (revela < 1) return true;
+    print.style.maskImage = 'none';
+    print.style.webkitMaskImage = 'none';
+    return false;
   }
 
   const quadro = agora => {

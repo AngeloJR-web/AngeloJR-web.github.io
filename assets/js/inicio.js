@@ -2,6 +2,7 @@
 import { criarPontos } from './pontos/pontos.js';
 import { etapa, caixas, progressoDaRolagem, rolagemPara, trocarFaltantes } from './pontos/etapas.js';
 import { criarLaco } from './laco.js';
+import { mascara, entradaDoRosto } from './varredura.js';
 import { revelarAoRolar } from './revelar.js';
 import { iniciarFormulario } from './formulario.js';
 
@@ -16,8 +17,10 @@ const textos = etapas.map(e => e.querySelector('.etapa__texto'));
 const telas = etapas.map(e => e.querySelector('.etapa__tela'));
 const contador = secao.querySelector('.projetos__contador');
 const numeroDoContador = secao.querySelector('.projetos__atual');
+const linha = document.querySelector('.varredura');
 const TOTAL = etapas.length;
 const ESTRELAS = TOTAL + 1; // desenhos: 0 é o rosto, de 1 a 5 os apps, 6 as estrelas
+const DURACAO_ENTRADA = 2800; // ms
 const PASSO = 1000 / 60;
 
 let animado = false;
@@ -33,6 +36,8 @@ function semPontos() {
     el.style.removeProperty('opacity');
     el.style.removeProperty('--desvio');
     el.style.removeProperty('--meio');
+    el.style.removeProperty('mask-image');
+    el.style.removeProperty('-webkit-mask-image');
     el.classList.remove('ativo');
   }
 }
@@ -84,19 +89,39 @@ const etapaDoId = id => (id === 'projetos' ? 0 : etapas.findIndex(e => e.id === 
 const prontos = new Set();
 const mostrados = { telas: telas.map(() => -1), textos: textos.map(() => -1), contador: -2 };
 
+// O print nítido entra e sai por uma faixa que desce (varredura). Sem a amostra pronta, ele aparece direto.
+function mostrarTela(k, e, ativo) {
+  const tela = telas[k];
+  let chave;
+  if (prontos.has(k + 1)) {
+    const revela = ativo ? e.revela : 0;
+    const esconde = ativo ? e.esconde : 0;
+    chave = `${revela.toFixed(3)}|${esconde.toFixed(3)}`;
+    if (chave === mostrados.telas[k]) return;
+    const visivel = revela > 0 && esconde < 1;
+    tela.style.opacity = visivel ? '1' : '0';
+    if (visivel) {
+      const m = mascara(revela, esconde);
+      tela.style.maskImage = m;
+      tela.style.webkitMaskImage = m;
+    }
+  } else {
+    const n = ativo ? Math.round(Math.max(e.nitida, e.texto) * 100) / 100 : 0;
+    chave = `direto ${n}`;
+    if (chave === mostrados.telas[k]) return;
+    tela.style.opacity = n;
+    tela.style.maskImage = 'none';
+    tela.style.webkitMaskImage = 'none';
+  }
+  mostrados.telas[k] = chave;
+}
+
 function mostrar(e) {
   for (let k = 0; k < TOTAL; k++) {
     const ativo = k === e.atual;
-    let nitida = ativo ? e.nitida : 0;
-    // Print ainda sem pontos: aparece direto, junto com o texto.
-    if (ativo && !prontos.has(k + 1)) nitida = Math.max(nitida, e.texto);
+    mostrarTela(k, e, ativo);
     const texto = ativo ? e.texto : 0;
-    const n = Math.round(nitida * 100) / 100;
     const t = Math.round(texto * 100) / 100;
-    if (n !== mostrados.telas[k]) {
-      telas[k].style.opacity = n;
-      mostrados.telas[k] = n;
-    }
     if (t !== mostrados.textos[k]) {
       textos[k].style.opacity = t;
       textos[k].style.setProperty('--desvio', `${Math.round((1 - t) * 24)}px`);
@@ -117,11 +142,40 @@ let mouse = null;
 let anterior = 0;
 let acumulado = 0;
 let tempo = 0;
+let entrada = null; // { inicio } enquanto o rosto está nascendo na abertura
+let linhaVisivel = false;
+
+// A linha verde que desce sobre o rosto na entrada.
+function mostrarLinha(ent) {
+  if (!ent || ent.brilho <= 0) {
+    if (linhaVisivel) linha.style.opacity = '0';
+    linhaVisivel = false;
+    return;
+  }
+  const { cx, cy, w } = caixa.rosto;
+  const h = w * 1.25; // a foto é 480 × 600
+  linha.style.width = `${Math.round(w * 1.1)}px`;
+  linha.style.transform = `translate3d(${Math.round(cx - w * 0.55)}px, ${Math.round(cy - h / 2 + ent.linha * h)}px, 0)`;
+  linha.style.opacity = String(ent.brilho);
+  linhaVisivel = true;
+}
 
 function passo() {
   tempo += PASSO / 1000;
   const e = etapa(progresso(), TOTAL);
-  pontos.quadro(trocarFaltantes(e, prontos, ESTRELAS), mouse, tempo);
+  // A entrada vai até o fim mesmo se a pessoa rolar antes; a linha só aparece enquanto o rosto está na tela.
+  let surgir = 1;
+  if (entrada) {
+    const ent = entradaDoRosto((tempo - entrada.inicio) * 1000, DURACAO_ENTRADA);
+    surgir = ent.mistura;
+    mostrarLinha(e.de === 0 && e.para === 0 ? ent : null);
+    if (ent.mistura >= 1) {
+      entrada = null;
+      mostrarLinha(null);
+    }
+  }
+  // Sob o print nítido, os pontos se apagam; quando a faixa esconde o print, eles voltam.
+  pontos.quadro({ ...trocarFaltantes(e, prontos, ESTRELAS), alfa: 1 - 0.9 * e.nitida, entrada: surgir }, mouse, tempo);
   mostrar(e);
 }
 
@@ -168,6 +222,9 @@ async function amostrar() {
     pontos.quadro({ de: 0, para: 0, mistura: 0 });
     return;
   }
+  // Abertura em varredura: os pontos já ficam no lugar do rosto e aparecem de cima para baixo, subindo um pouco.
+  pontos.colocar(0);
+  entrada = { inicio: tempo };
   pontos.desenharEstrelas(ESTRELAS);
   prontos.add(ESTRELAS);
   // Começa pelas etapas mais perto de onde a pessoa está.

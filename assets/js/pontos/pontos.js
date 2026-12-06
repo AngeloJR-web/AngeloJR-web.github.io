@@ -9,16 +9,24 @@ attribute vec2 a_pos;
 attribute vec4 a_de;
 attribute vec4 a_para;
 attribute float a_fase;
+attribute float a_atraso;
 uniform vec2 u_tela;
 uniform float u_t;
 uniform float u_dpr;
 uniform float u_tempo;
 uniform vec2 u_estrelas;
+uniform float u_entrada;
 varying vec3 v_cor;
 void main() {
-  vec4 m = mix(a_de, a_para, u_t);
-  float deriva = mix(u_estrelas.x, u_estrelas.y, u_t) * 18.0;
-  vec2 p = a_pos + deriva * vec2(sin(u_tempo * 0.07 + a_fase), cos(u_tempo * 0.05 + a_fase * 1.3));
+  // Cada ponto troca de cor e tamanho no seu tempo, junto com o movimento (o mesmo atraso da física).
+  float a = a_atraso * 0.45;
+  float ti = smoothstep(a, a + 0.55, u_t);
+  vec4 m = mix(a_de, a_para, ti);
+  // Na entrada, cada ponto cresce no seu tempo e sobe 16 px até o lugar; fora dela, u_entrada fica em 1.
+  float te = smoothstep(a, a + 0.55, u_entrada);
+  m.w *= te;
+  float deriva = mix(u_estrelas.x, u_estrelas.y, ti) * 18.0;
+  vec2 p = a_pos + deriva * vec2(sin(u_tempo * 0.07 + a_fase), cos(u_tempo * 0.05 + a_fase * 1.3)) + vec2(0.0, 16.0 * (1.0 - te));
   vec2 c = p / u_tela * 2.0 - 1.0;
   gl_Position = m.w < 0.5 ? vec4(2.0, 2.0, 2.0, 1.0) : vec4(c.x, -c.y, 0.0, 1.0);
   gl_PointSize = m.w * u_dpr;
@@ -27,11 +35,12 @@ void main() {
 
 const FRAGMENTOS = `
 precision mediump float;
+uniform float u_alfa;
 varying vec3 v_cor;
 void main() {
   float d = length(gl_PointCoord - 0.5);
   if (d > 0.5) discard;
-  float a = 1.0 - smoothstep(0.05, 0.5, d);
+  float a = (1.0 - smoothstep(0.05, 0.5, d)) * u_alfa;
   gl_FragColor = vec4(v_cor * a, a);
 }`;
 
@@ -47,6 +56,14 @@ export function distribuir(m, n) {
     anterior = j;
   }
   return { indice, visivel };
+}
+
+// Atraso de cada ponto na ordem das amostras, que são lidas linha a linha: as trocas viram varreduras
+// de cima para baixo. Um pouco de sorte deixa a frente da varredura menos reta.
+export function atrasoPorOrdem(n, sorteio = Math.random) {
+  const atraso = new Float32Array(n);
+  for (let i = 0; i < n; i++) atraso[i] = (i / n) * 0.96 + sorteio() * 0.04;
+  return atraso;
 }
 
 function montarPrograma(gl) {
@@ -83,8 +100,8 @@ export function criarPontos(canvas, { maximo, parado = false }) {
 
   const atributo = nome => gl.getAttribLocation(programa, nome);
   const uniforme = nome => gl.getUniformLocation(programa, nome);
-  const loc = { pos: atributo('a_pos'), de: atributo('a_de'), para: atributo('a_para'), fase: atributo('a_fase') };
-  const uni = { tela: uniforme('u_tela'), t: uniforme('u_t'), dpr: uniforme('u_dpr'), tempo: uniforme('u_tempo'), estrelas: uniforme('u_estrelas') };
+  const loc = { pos: atributo('a_pos'), de: atributo('a_de'), para: atributo('a_para'), fase: atributo('a_fase'), atraso: atributo('a_atraso') };
+  const uni = { tela: uniforme('u_tela'), t: uniforme('u_t'), dpr: uniforme('u_dpr'), tempo: uniforme('u_tempo'), estrelas: uniforme('u_estrelas'), alfa: uniforme('u_alfa'), entrada: uniforme('u_entrada') };
 
   const grande = maximo > 8000;
   const GRADE = grande ? { rosto: [280, 350], tela: [230, 144] } : { rosto: [160, 200], tela: [120, 75] };
@@ -108,12 +125,16 @@ export function criarPontos(canvas, { maximo, parado = false }) {
   medir();
 
   const estado = criarEstado(n, { largura: L, altura: A });
+  estado.atraso.set(atrasoPorOrdem(n));
   const bufPos = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, bufPos);
   gl.bufferData(gl.ARRAY_BUFFER, estado.pos, gl.DYNAMIC_DRAW);
   const bufFase = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, bufFase);
   gl.bufferData(gl.ARRAY_BUFFER, estado.fase, gl.STATIC_DRAW);
+  const bufAtraso = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, bufAtraso);
+  gl.bufferData(gl.ARRAY_BUFFER, estado.atraso, gl.STATIC_DRAW);
 
   // id → { estrelas, u, v, aspecto, caixa, alvo, buffer }
   const desenhos = new Map();
@@ -202,6 +223,15 @@ export function criarPontos(canvas, { maximo, parado = false }) {
     guardar(id, d, atributos);
   }
 
+  // Põe os pontos parados no lugar de um desenho, para a entrada dele começar dali.
+  function colocar(id) {
+    const d = desenhos.get(id);
+    if (!d) return;
+    estado.pos.set(d.alvo);
+    estado.vel.fill(0);
+    dormindo = false;
+  }
+
   // Leva um desenho já amostrado para outra caixa, sem ler a imagem de novo.
   function posicionar(id, caixa) {
     const d = desenhos.get(id);
@@ -230,7 +260,9 @@ export function criarPontos(canvas, { maximo, parado = false }) {
   }
 
   // Um quadro. Se um dos desenhos ainda não existe, usa o outro; sem nenhum, só limpa a tela.
-  function quadro({ de, para, mistura }, mouse = null, tempo = 0) {
+  // `alfa` apaga todos os pontos juntos (por exemplo, sob o print nítido), e `entrada` (de 0 a 1)
+  // faz os pontos aparecerem de cima para baixo, qualquer que seja o desenho.
+  function quadro({ de, para, mistura, alfa = 1, entrada = 1 }, mouse = null, tempo = 0) {
     if (gl.isContextLost()) return;
     gl.clear(gl.COLOR_BUFFER_BIT);
     let a = desenhos.get(de);
@@ -271,6 +303,9 @@ export function criarPontos(canvas, { maximo, parado = false }) {
     ligar(loc.de, a.buffer, 4);
     ligar(loc.para, b.buffer, 4);
     ligar(loc.fase, bufFase, 1);
+    ligar(loc.atraso, bufAtraso, 1);
+    gl.uniform1f(uni.alfa, alfa);
+    gl.uniform1f(uni.entrada, entrada);
     gl.uniform2f(uni.tela, L, A);
     gl.uniform1f(uni.t, t);
     gl.uniform1f(uni.dpr, dpr);
@@ -282,6 +317,7 @@ export function criarPontos(canvas, { maximo, parado = false }) {
   return {
     desenharImagem,
     desenharEstrelas,
+    colocar,
     posicionar,
     quadro,
     redimensionar,

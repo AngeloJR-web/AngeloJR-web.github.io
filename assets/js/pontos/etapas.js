@@ -2,22 +2,28 @@
 // Desenhos: 0 é o rosto, de 1 a `total` são os apps e `total + 1` são as estrelas.
 import { suave } from './fisica.js';
 
+// revela e esconde: quanto a faixa já mostrou do print nítido, de cima para baixo, e quanto já escondeu na saída.
 export function etapa(progresso, total) {
-  if (!(progresso >= 0)) return { de: 0, para: 0, mistura: 0, nitida: 0, texto: 0, atual: -1 };
+  const fora = { nitida: 0, texto: 0, revela: 0, esconde: 0, atual: -1 };
+  if (!(progresso >= 0)) return { de: 0, para: 0, mistura: 0, ...fora };
   if (progresso < total) {
     const k = Math.floor(progresso);
     const s = progresso - k;
+    const revela = suave(0.42, 0.64, s);
+    const esconde = suave(0.82, 0.96, s);
     return {
       de: k,
       para: k + 1,
       mistura: suave(0, 0.4, s),
-      nitida: suave(0.45, 0.55, s) * (1 - suave(0.85, 0.95, s)),
+      nitida: revela * (1 - esconde),
       texto: suave(0.35, 0.5, s) * (1 - suave(0.88, 0.98, s)),
+      revela,
+      esconde,
       atual: k,
     };
   }
-  if (progresso < total + 1) return { de: total, para: total + 1, mistura: suave(0, 0.5, progresso - total), nitida: 0, texto: 0, atual: -1 };
-  return { de: total + 1, para: total + 1, mistura: 0, nitida: 0, texto: 0, atual: -1 };
+  if (progresso < total + 1) return { de: total, para: total + 1, mistura: suave(0, 0.5, progresso - total), ...fora };
+  return { de: total + 1, para: total + 1, mistura: 0, ...fora };
 }
 
 // Fração de uma etapa entre o fim do último app e a entrada da próxima seção na tela.

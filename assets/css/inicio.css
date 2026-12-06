@@ -13,6 +13,22 @@
   height: 100vh;
   height: 100lvh;
 }
+/* A linha verde que desce sobre o rosto na abertura; a posição e o brilho vêm do inicio.js. */
+.varredura { display: none; }
+.com-pontos .varredura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  display: block;
+  height: 2px;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--destaque), transparent);
+  box-shadow: 0 0 16px var(--destaque);
+  will-change: transform, opacity;
+}
+
 /* Com "reduzir movimento", o rosto fica parado só na abertura e sobe junto com ela. */
 .rosto-parado .pontos { position: absolute; height: 100vh; }
 
