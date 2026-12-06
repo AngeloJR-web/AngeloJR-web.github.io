@@ -158,10 +158,13 @@
 .projetos__atual { color: var(--destaque); }
 
 @media (max-width: 699px) and (orientation: portrait) {
-  /* Celular em pé: o print fica no alto da tela, e o texto logo abaixo dele. */
+  /* Celular em pé: o print fica no alto da tela, e o texto logo abaixo dele.
+     A margem negativa deixa o texto preso no lugar até o fim da etapa: ele some ali mesmo,
+     em vez de subir por cima do print quando a etapa acaba. */
   .com-pontos .etapa__texto {
     top: calc(30vh + 29vw + 1.25rem);
     max-width: none;
+    margin-bottom: -100vh;
     transform: translateY(var(--desvio, 24px));
   }
 }
